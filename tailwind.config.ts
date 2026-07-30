@@ -19,75 +19,45 @@ export default {
 		},
 		extend: {
 			colors: {
-				border: 'hsl(var(--border))',
-				input: 'hsl(var(--input))',
-				ring: 'hsl(var(--ring))',
-				background: 'hsl(var(--background))',
-				foreground: 'hsl(var(--foreground))',
+				border: 'oklch(var(--border))',
+				input: 'oklch(var(--input))',
+				ring: 'oklch(var(--ring))',
+				background: 'oklch(var(--background))',
+				foreground: 'oklch(var(--foreground))',
+				line: 'oklch(var(--line))',
 				primary: {
-					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					DEFAULT: 'oklch(var(--primary))',
+					foreground: 'oklch(var(--primary-foreground))'
 				},
 				secondary: {
-					DEFAULT: 'hsl(var(--secondary))',
-					foreground: 'hsl(var(--secondary-foreground))'
+					DEFAULT: 'oklch(var(--secondary))',
+					foreground: 'oklch(var(--secondary-foreground))'
 				},
 				destructive: {
-					DEFAULT: 'hsl(var(--destructive))',
-					foreground: 'hsl(var(--destructive-foreground))'
+					DEFAULT: 'oklch(var(--destructive))',
+					foreground: 'oklch(var(--destructive-foreground))'
 				},
 				muted: {
-					DEFAULT: 'hsl(var(--muted))',
-					foreground: 'hsl(var(--muted-foreground))'
+					DEFAULT: 'oklch(var(--muted))',
+					foreground: 'oklch(var(--muted-foreground))'
 				},
 				accent: {
-					DEFAULT: 'hsl(var(--accent))',
-					foreground: 'hsl(var(--accent-foreground))'
+					DEFAULT: 'oklch(var(--accent))',
+					foreground: 'oklch(var(--accent-foreground))'
 				},
 				popover: {
-					DEFAULT: 'hsl(var(--popover))',
-					foreground: 'hsl(var(--popover-foreground))'
+					DEFAULT: 'oklch(var(--popover))',
+					foreground: 'oklch(var(--popover-foreground))'
 				},
 				card: {
-					DEFAULT: 'hsl(var(--card))',
-					foreground: 'hsl(var(--card-foreground))'
-				},
-				sidebar: {
-					DEFAULT: 'hsl(var(--sidebar-background))',
-					foreground: 'hsl(var(--sidebar-foreground))',
-					primary: 'hsl(var(--sidebar-primary))',
-					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
-					accent: 'hsl(var(--sidebar-accent))',
-					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-					border: 'hsl(var(--sidebar-border))',
-					ring: 'hsl(var(--sidebar-ring))'
-				},
-				// Custom cyberpunk colors
-				neon: {
-					blue: 'hsl(var(--neon-blue))',
-					purple: 'hsl(var(--neon-purple))',
-					cyan: 'hsl(var(--neon-cyan))',
-					pink: 'hsl(var(--neon-pink))'
-				},
-				space: {
-					dark: 'hsl(var(--space-dark))',
-					darker: 'hsl(var(--space-darker))'
+					DEFAULT: 'oklch(var(--card))',
+					foreground: 'oklch(var(--card-foreground))'
 				}
 			},
-			backgroundImage: {
-				'gradient-hero': 'var(--gradient-hero)',
-				'gradient-card': 'var(--gradient-card)',
-				'gradient-glow': 'var(--gradient-glow)',
-				'gradient-text': 'var(--gradient-text)'
-			},
-			boxShadow: {
-				'glow': 'var(--shadow-glow)',
-				'neon': 'var(--shadow-neon)',
-				'card': 'var(--shadow-card)'
-			},
 			fontFamily: {
-				'mono': ['JetBrains Mono', 'Monaco', 'Consolas', 'monospace'],
-				'display': ['Orbitron', 'Arial', 'sans-serif']
+				sans: ['Geist', '-apple-system', 'sans-serif'],
+				mono: ['Geist Mono', 'JetBrains Mono', 'Consolas', 'monospace'],
+				display: ['Fraunces', 'Georgia', 'serif']
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -113,8 +83,8 @@ export default {
 				}
 			},
 			animation: {
-				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-down': 'accordion-down 0.2s cubic-bezier(0.23, 1, 0.32, 1)',
+				'accordion-up': 'accordion-up 0.2s cubic-bezier(0.23, 1, 0.32, 1)'
 			}
 		}
 	},

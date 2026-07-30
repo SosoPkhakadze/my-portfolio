@@ -24,11 +24,7 @@ export const ResumeViewer = ({ triggerType = "button", children }: ResumeViewerP
       </Button>
     ),
     button: (
-      <Button
-        variant="outline"
-        size="lg"
-        className="border-accent text-accent hover:bg-accent hover:text-accent-foreground transition-bounce hover:scale-105"
-      >
+      <Button variant="outline" size="lg">
         View Resume
       </Button>
     ),

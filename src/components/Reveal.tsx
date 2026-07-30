@@ -22,12 +22,12 @@ export const Reveal = ({ children, width = "fit-content" }: Props) => {
     <div ref={ref} style={{ position: "relative", width, overflow: "hidden" }}>
       <motion.div
         variants={{
-          hidden: { opacity: 0, y: 75 },
+          hidden: { opacity: 0, y: 28 },
           visible: { opacity: 1, y: 0 },
         }}
         initial="hidden"
         animate={mainControls}
-        transition={{ duration: 0.5, delay: 0.25 }}
+        transition={{ duration: 0.7, ease: [0.23, 1, 0.32, 1] }}
       >
         {children}
       </motion.div>
