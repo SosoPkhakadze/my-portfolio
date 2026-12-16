@@ -65,12 +65,12 @@ export const roles = [
     company: 'PMC Global',
     role: 'Full-Stack Developer',
     term: 'Sep 2026 to present',
-    type: 'Contract',
-    focus: 'Subscription checkout',
+    type: 'Full-time',
+    focus: 'Product delivery',
     detail:
-      'I worked with a designer to ship three post-checkout offers. I connected each Next.js page to checkout and the order summary.',
+      'I own technical delivery for web products from design to launch. I work with designers on the interface, build it in Next.js and write the TypeScript APIs that connect it to Supabase.',
     outcome:
-      'A successful purchase could stay hidden until the payment webhook arrived. I added a pending state to the API and UI, tested six checkout paths and shipped the fix.',
+      'Each week, we review where users drop off and decide what to change. I test the full flow, ship the update and track how it performs.',
   },
   {
     company: 'Sales-Automation.ai',
@@ -87,42 +87,44 @@ export const roles = [
     company: 'WarriorBabe',
     role: 'Sales Tech Manager',
     term: 'Dec 2025 to present',
-    type: 'Contract',
+    type: 'Full-time',
     focus: 'Sales systems',
     detail:
-      'I run the sales team’s HubSpot, Calendly and n8n integrations. I work with sales and customer success to decide how bookings are assigned and tracked.',
+      'I own the sales team’s HubSpot, Calendly and n8n integrations. I work with sales and customer success to decide how bookings are assigned and tracked.',
     outcome:
-      'Rescheduling a call could trigger a second welcome sequence. I changed the booking logic to catch duplicates and keep returning customers out of that sequence.',
+      'I built a Node.js integration to match bookings to CRM records. I also changed the workflow so rescheduling a call no longer triggers a second welcome sequence.',
   },
   {
     company: 'Pyrashyut',
     role: 'Backend & Automation Engineer',
     term: 'Mar 2025 to May 2026',
     type: 'Part-time',
-    focus: 'Mobile & cloud',
-    detail: 'I built a mobile MVP with real-time chat and geolocation using React Native, Expo and Supabase.',
-    outcome: 'I also connected CRM workflows with n8n and maintained deployment pipelines on AWS.',
+    focus: 'Workflow automation',
+    detail:
+      'I built CRM workflows in n8n, Make and Zapier. I developed backend APIs and used Clay and Airtable to collect and organize records with less manual entry.',
+    outcome:
+      'I maintained CI/CD pipelines on AWS and built a mobile MVP with real-time chat using React Native, Expo and Supabase.',
   },
 ]
 export const methods = [
   [
     'Full-stack',
-    'TypeScript, React, Next.js, React Native, Expo, Node.js, Python, PostgreSQL and Supabase.',
+    'TypeScript, JavaScript, React, Next.js, React Native, Expo, Node.js, Python, FastAPI, Django, PostgreSQL, MongoDB and Supabase.',
     'Web, mobile & databases',
   ],
   [
     'AI engineering',
-    'OpenAI and Claude APIs, tool calling, structured outputs, image analysis and virtual try-on with FASHN.',
+    'OpenAI and Claude APIs, tool calling, structured outputs, retrieval with Pinecone, image analysis and virtual try-on with FASHN.',
     'Models, tools & vision',
   ],
   [
     'AI development',
-    'Codex, Claude Code, reusable agent skills, shared project instructions, code review, browser and mobile testing.',
+    'Codex, Claude Code, reusable agent skills, Git, code review, browser testing, Docker, GitHub Actions and CI/CD.',
     'Coding agents & testing',
   ],
   [
     'Integrations',
-    'REST APIs, webhooks, n8n, HubSpot, Calendly, RevenueCat, AWS, Vercel and CI/CD.',
+    'REST APIs, webhooks, n8n, Make, Zapier, HubSpot, Calendly, Clay, Airtable, RevenueCat, Postman, GA4, AWS and Vercel.',
     'Automation, billing & cloud',
   ],
 ]

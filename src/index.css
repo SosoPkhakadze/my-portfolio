@@ -153,7 +153,6 @@ summary svg {
 nav,
 .tools,
 .hero-links,
-.city,
 .base,
 .address {
   display: flex;
@@ -198,7 +197,6 @@ nav a,
 .resume,
 .external,
 .action,
-.city,
 .base {
   font-size: 15px;
   font-weight: 550;
@@ -290,21 +288,6 @@ nav a:after {
     transform: translateY(12px);
   }
 }
-.city {
-  font-size: 14px;
-  gap: 9px;
-  color: var(--sub);
-  font-variant-numeric: tabular-nums;
-}
-.city svg {
-  color: var(--primary);
-  width: 18px;
-  height: 18px;
-}
-.city time {
-  font-weight: 400;
-  color: var(--quiet);
-}
 h1,
 h2 {
   font-family: var(--serif);
@@ -323,19 +306,6 @@ h2 {
   letter-spacing: -0.032em;
   display: block;
   margin-bottom: 2px;
-}
-.byline .city {
-  font-size: 13.5px;
-  gap: 7px;
-  color: var(--sub);
-}
-.byline .city svg {
-  height: 15px;
-  width: 15px;
-}
-.byline .city time {
-  color: var(--sub);
-  font-weight: 400;
 }
 .portrait {
   height: 59px;

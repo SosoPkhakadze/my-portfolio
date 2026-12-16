@@ -2,10 +2,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import {
   ArrowDown,
   ArrowDownToLine,
-  ShoppingBag,
+  PanelsTopLeft,
   Database,
   CalendarDays,
-  MessagesSquare,
+  Workflow,
   ArrowUpRight,
   Check,
   Copy,
@@ -36,40 +36,6 @@ const nav = [
   ['education', 'Education'],
   ['contact', 'Contact'],
 ]
-const local = new Intl.DateTimeFormat('en-GB', {
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: 'Asia/Tbilisi',
-})
-
-function Time() {
-  const [now, setNow] = useState(() => new Date())
-  useEffect(() => {
-    const timer = window.setInterval(() => setNow(new Date()), 10000)
-    return () => clearInterval(timer)
-  }, [])
-  const time = local.format(now)
-  const [hour, minute] = time.split(':').map(Number)
-  return (
-    <div className="city">
-      <svg
-        width="21"
-        height="21"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.55"
-        strokeLinecap="round"
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 12V7.5" transform={'rotate(' + (hour * 30 + minute / 2) + ' 12 12)'} />
-        <path d="M12 12V5" transform={'rotate(' + minute * 6 + ' 12 12)'} />
-      </svg>
-      Kutaisi, Georgia <time dateTime={time}>{time}</time>
-    </div>
-  )
-}
 
 function Signature() {
   return (
@@ -257,7 +223,7 @@ function Contact({ enabled }: { enabled: boolean }) {
   )
 }
 
-const glyphs = [ShoppingBag, Database, CalendarDays, MessagesSquare]
+const glyphs = [PanelsTopLeft, Database, CalendarDays, Workflow]
 
 function Work() {
   return (
@@ -348,10 +314,7 @@ export default function Index() {
               <div className="portrait">
                 <img src={portrait} alt="" width="1384" height="2048" fetchPriority="high" />
               </div>
-              <div>
-                <strong>Soso Pkhakadze</strong>
-                <Time />
-              </div>
+              <strong>Soso Pkhakadze</strong>
             </div>
             <h1 id="intro">
               Full-stack engineer
@@ -359,7 +322,7 @@ export default function Index() {
               <em>and founder.</em>
             </h1>
             <p>
-              I build checkout systems and sales tools. I also run <a href="#reestri">Reestri</a> and have
+              I ship web products and build sales tools. I also run <a href="#reestri">Reestri</a> and have
               shipped two iOS apps, <a href="#epoch">EPOCH</a> and <a href="#glimser">Glimser</a>.
             </p>
             <div className="hero-links">
@@ -431,7 +394,6 @@ export default function Index() {
             <p>
               Computer Science <span>2022 to 2026</span>
             </p>
-            <p>Kutaisi, Georgia</p>
           </div>
           <ProjectHat />
         </section>

@@ -75,7 +75,7 @@ const examples = [
   ],
   [
     'I write reusable skills for both agents, then review the changes and test the result on desktop and mobile.',
-    'See my checkout work',
+    'See my work at PMC Global',
     'role-0',
   ],
   [

@@ -5,7 +5,6 @@ import profileImage from '@/assets/profile.jpg';
 const FACTS: [string, string][] = [
   ['Currently', 'Co-Founder & CTO, AdWill Agency'],
   ['Also', 'Sales Ops & Tech Manager, WarriorBabe'],
-  ['Based in', 'Kutaisi, Georgia · Remote'],
   ['Focus', 'AI automation, RevOps, full-stack'],
   ['Education', 'B.S. Computer Science, KIU ’22-’26'],
 ];
@@ -108,7 +107,7 @@ const AboutSection = () => {
               </div>
 
               <p className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground mt-5 text-right">
-                Kutaisi, GE / 2026
+                2026
               </p>
             </div>
 

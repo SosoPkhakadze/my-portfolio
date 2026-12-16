@@ -1,4 +1,4 @@
-import { useEffect, useState, MouseEvent } from 'react';
+import { type MouseEvent } from 'react';
 import { Copy } from 'lucide-react';
 import { toast } from 'sonner';
 import { Magnetic } from './Magnetic';
@@ -7,26 +7,6 @@ import { ResumeViewer } from './ResumeViewer';
 const EMAIL = 'soso.pkhakadze.dev@gmail.com';
 
 const HEADLINE = "Building something that needs shipping? Let's talk.";
-
-const useKutaisiTime = () => {
-  const [time, setTime] = useState('');
-
-  useEffect(() => {
-    const update = () =>
-      setTime(
-        new Intl.DateTimeFormat('en-GB', {
-          hour: '2-digit',
-          minute: '2-digit',
-          timeZone: 'Asia/Tbilisi',
-        }).format(new Date())
-      );
-    update();
-    const id = setInterval(update, 15000);
-    return () => clearInterval(id);
-  }, []);
-
-  return time;
-};
 
 const Spotlight = () => (
   <div
@@ -45,8 +25,6 @@ const trackSpotlight = (e: MouseEvent<HTMLElement>) => {
 };
 
 const ContactSection = () => {
-  const time = useKutaisiTime();
-
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
@@ -72,7 +50,6 @@ const ContactSection = () => {
               </span>
               <span className="uppercase tracking-widest">Open to roles &amp; freelance</span>
             </div>
-            {time && <div className="tabular-nums">{time} local / Kutaisi, GE</div>}
           </div>
         </div>
 
@@ -124,7 +101,7 @@ const ContactSection = () => {
               >
                 LinkedIn
               </a>
-              <span className="text-muted-foreground">Kutaisi, Georgia / Remote worldwide</span>
+              <span className="text-muted-foreground">Remote worldwide</span>
             </div>
           </div>
 

@@ -8,7 +8,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import { Download } from "lucide-react";
-import resumePdf from "@/assets/Soso_Pkhakadze_Resume.pdf";
+import { resume as resumePdf } from "../work";
 import { ReactNode } from "react";
 
 interface ResumeViewerProps {
