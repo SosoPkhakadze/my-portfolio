@@ -1,30 +1,17 @@
-# My Personal Portfolio
+# Soso Pkhakadze
 
-This is my personal portfolio website, created to showcase my skills and projects as a Software Engineer.
+Personal portfolio built with React, TypeScript, Vite and Framer Motion.
 
-## Technologies Used
+## Local preview
 
-This project is built with:
+- Run `npm ci` once, then `npm run dev -- --host 127.0.0.1`.
+- Run `npm run review` to generate `Soso-Portfolio.html`. Open the file in a browser for a self-contained preview with the images, five narrated films, captions, fonts and résumé embedded. Links to other websites need internet access.
+- Run `npm run build` followed by `npm run preview -- --host 127.0.0.1` to check the production build locally.
 
-- Vite
-- TypeScript
-- React
-- shadcn/ui
-- Tailwind CSS
+## Updating the site
 
-## Running Locally
+Edit roles, skills and product descriptions in `src/work.ts`. The main layout lives in `src/pages/Index.tsx`. Project interactions live in `src/components/ProductView.tsx`. Store public screenshots in `public/work` and the current downloadable PDF at `public/Soso-Pkhakadze-Resume.pdf`. Regenerate the preview after changes.
 
-Follow these steps to run the project on your local machine.
+The default build targets a domain root. Use `npm run build -- --base=/my-portfolio/` to test the GitHub Pages subpath. Neither build publishes changes.
 
-```sh
-# Step 1: Clone the repository.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd my-portfolio
-
-# Step 3: Install the necessary dependencies.
-npm install
-
-# Step 4: Start the development server.
-npm run dev
+The winter design uses original generated artwork in `src/assets`. `src/components/Winter.tsx` selects the castle image by viewport size and handles snowfall, the library and the observatory. The night and daylight theatre paintings sit in the gallery. The moving train shares its coordinate system with the bridge in both village scenes. See `Railway.tsx`, `Charms.tsx` and `src/winter.css` for the railway, hat and weather effects. The project map and Skills book are in `Exhibits.tsx`, the two finales are in `SkyShow.tsx` and the new layout rules are in `src/exhibits.css`. The older `scripts/landscape.mjs` generates only the previous mountain panorama. The five campaign posters, 15-second films with audio and matching English captions in `public/work` are the studio's public concept pieces.

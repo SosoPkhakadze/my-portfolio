@@ -1,58 +1,53 @@
-import { createContext, useContext, useEffect, useState } from "react"
+import { useEffect, useState } from 'react'
+import { ThemeProviderContext, type Theme } from '../hooks/use-theme'
 
 type ThemeProviderProps = {
   children: React.ReactNode
-  defaultTheme?: "dark" | "light" | "system"
+  defaultTheme?: Theme
   storageKey?: string
 }
 
-type ThemeProviderState = {
-  theme: "dark" | "light" | "system"
-  setTheme: (theme: "dark" | "light" | "system") => void
-}
-
-const initialState: ThemeProviderState = {
-  theme: "system",
-  setTheme: () => null,
-}
-
-const ThemeProviderContext = createContext<ThemeProviderState>(initialState)
-
 export function ThemeProvider({
   children,
-  defaultTheme = "dark",
-  storageKey = "vite-ui-theme",
+  defaultTheme = 'dark',
+  storageKey = 'vite-ui-theme',
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<"dark" | "light" | "system">(
-    () => (localStorage.getItem(storageKey) as "dark" | "light" | "system") || defaultTheme
-  )
+  const [theme, setTheme] = useState<Theme>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey)
+      return saved === 'dark' || saved === 'light' || saved === 'system' ? saved : defaultTheme
+    } catch {
+      return defaultTheme
+    }
+  })
 
   useEffect(() => {
     const root = window.document.documentElement
-    root.classList.remove("light", "dark")
-    
-    // --- FIX STARTS HERE ---
-    // The previous code had a type mismatch. This version handles the 'system'
-    // case first, ensuring that `themeToApply` is always either 'dark' or 'light'.
-    
-    let themeToApply: "dark" | "light";
+    root.classList.remove('light', 'dark')
 
-    if (theme === "system") {
-      themeToApply = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+    let themeToApply: 'dark' | 'light'
+
+    if (theme === 'system') {
+      themeToApply = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
     } else {
-      themeToApply = theme;
+      themeToApply = theme
     }
 
     root.classList.add(themeToApply)
-    // --- FIX ENDS HERE ---
-
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', themeToApply === 'dark' ? '#0a0f16' : '#f6f7f8')
   }, [theme])
 
   const value = {
     theme,
-    setTheme: (theme: "dark" | "light" | "system") => {
-      localStorage.setItem(storageKey, theme)
+    setTheme: (theme: Theme) => {
+      try {
+        localStorage.setItem(storageKey, theme)
+      } catch {
+        // Local files can still switch themes when the browser disables storage.
+      }
       setTheme(theme)
     },
   }
@@ -62,13 +57,4 @@ export function ThemeProvider({
       {children}
     </ThemeProviderContext.Provider>
   )
-}
-
-export const useTheme = () => {
-  const context = useContext(ThemeProviderContext)
-
-  if (context === undefined)
-    throw new Error("useTheme must be used within a ThemeProvider")
-
-  return context
 }

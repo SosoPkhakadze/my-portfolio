@@ -10,7 +10,8 @@
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
-    "predeploy": "npm run build",
+    "review": "node scripts/review.mjs",
+    "predeploy": "npm run build -- --base=/my-portfolio/",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
